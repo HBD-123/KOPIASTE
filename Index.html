@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kopiaste — Cyprus Experience Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #080C14;
+  --deep: #0D1420;
+  --surface: #111827;
+  --panel: #161E2E;
+  --border: rgba(255,255,255,0.07);
+  --border-bright: rgba(255,255,255,0.14);
+  --gold: #D4A853;
+  --gold-light: #E8C47A;
+  --gold-dim: rgba(212,168,83,0.15);
+  --white: #F8F6F1;
+  --off: #C4BDB0;
+  --muted: #6B7280;
+  --faint: #2A3347;
+  --green: #4ADE80;
+  --red: #F87171;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--void);color:var(--white);overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;}
+
+/* CURSOR */
+.cursor-dot{position:fixed;top:0;left:0;width:8px;height:8px;background:var(–gold);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:transform 0.1s;}
+.cursor-ring{position:fixed;top:0;left:0;width:32px;height:32px;border:1px solid rgba(212,168,83,0.5);border-radius:50%;pointer-events:none;z-index:99997;transform:translate(-50%,-50%);transition:transform 0.18s ease-out;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px;background:rgba(8,12,20,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(–border);}
+.nav-logo{font-family:‘Cormorant Garamond’,serif;font-size:1.6rem;font-weight:600;color:var(–white);letter-spacing:0.04em;cursor:pointer;display:flex;align-items:baseline;gap:4px;}
+.logo-dot{color:var(–gold);}
+.logo-sub{font-family:‘Outfit’,sans-serif;font-size:0.6rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(–muted);margin-left:4px;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(–muted);text-decoration:none;transition:color 0.2s;position:relative;}
+.nav-links a::after{content:’’;position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(–gold);transition:width 0.25s;}
+.nav-links a:hover{color:var(–white);}
+.nav-links a:hover::after{width:100%;}
+.nav-right{display:flex;align-items:center;gap:16px;}
+.btn-ghost-nav{font-family:‘Outfit’,sans-serif;font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(–muted);background:none;border:none;cursor:pointer;transition:color 0.2s;}
+.btn-ghost-nav:hover{color:var(–white);}
+.btn-nav-cta{font-family:‘Outfit’,sans-serif;font-size:0.7rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(–void);background:var(–gold);border:none;border-radius:3px;padding:9px 20px;cursor:pointer;transition:all 0.2s;}
+.btn-nav-cta:hover{background:var(–gold-light);transform:translateY(-1px);}
+
+/* HERO */
+.hero{min-height:100vh;padding-top:64px;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;}
+.hero-atm{position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 80% 30%,rgba(212,168,83,0.06) 0%,transparent 60%),radial-gradient(ellipse 50% 60% at 10% 70%,rgba(56,189,248,0.04) 0%,transparent 50%);}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.022) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 0%,transparent 70%);}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:60px 56px 80px 72px;position:relative;z-index:2;}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:32px;}
+.hero-eyebrow-line{width:32px;height:1px;background:var(–gold);}
+.hero-eyebrow-text{font-size:0.66rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(–gold);}
+h1{font-family:‘Cormorant Garamond’,serif;font-size:clamp(3.6rem,5.5vw,6rem);font-weight:300;line-height:0.95;letter-spacing:-0.01em;color:var(–white);margin-bottom:28px;}
+h1 strong{font-weight:700;display:block;}
+h1 em{font-style:italic;font-weight:300;color:var(–gold);}
+.hero-desc{font-size:1rem;font-weight:300;line-height:1.75;color:var(–off);max-width:420px;margin-bottom:44px;}
+.hero-btns{display:flex;gap:14px;align-items:center;margin-bottom:60px;}
+.btn-primary{font-family:‘Outfit’,sans-serif;font-size:0.76rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(–void);background:var(–gold);border:none;border-radius:3px;padding:14px 32px;cursor:pointer;transition:all 0.2s;}
+.btn-primary:hover{background:var(–gold-light);transform:translateY(-2px);box-shadow:0 8px 32px rgba(212,168,83,0.3);}
+.btn-outline{font-family:‘Outfit’,sans-serif;font-size:0.76rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(–off);background:none;border:1px solid var(–border-bright);border-radius:3px;padding:13px 28px;cursor:pointer;transition:all 0.2s;}
+.btn-outline:hover{border-color:var(–gold);color:var(–gold);}
+.hero-stats{display:flex;gap:48px;padding-top:40px;border-top:1px solid var(–border);}
+.stat-num{font-family:‘Cormorant Garamond’,serif;font-size:2.4rem;font-weight:600;color:var(–white);line-height:1;}
+.stat-num span{color:var(–gold);}
+.stat-lbl{font-size:0.66rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(–muted);margin-top:6px;}
+.hero-right{display:flex;align-items:center;justify-content:center;padding:60px 72px 80px 40px;position:relative;z-index:2;}
+
+/* SEARCH PANEL */
+.search-panel{width:100%;max-width:400px;background:var(–panel);border:1px solid var(–border);border-radius:8px;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,0.5);}
+.sp-head{padding:18px 24px 14px;border-bottom:1px solid var(–border);display:flex;align-items:center;justify-content:space-between;}
+.sp-head-title{font-size:0.66rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(–gold);}
+.sp-live{display:flex;align-items:center;gap:5px;font-size:0.6rem;font-weight:500;letter-spacing:0.08em;color:var(–green);}
+.sp-live::before{content:’’;width:5px;height:5px;background:var(–green);border-radius:50%;animation:livepulse 2s infinite;}
+@keyframes livepulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.sp-tabs{display:flex;gap:2px;padding:10px 24px;background:var(–surface);border-bottom:1px solid var(–border);}
+.sp-tab{flex:1;padding:7px 4px;font-family:‘Outfit’,sans-serif;font-size:0.62rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;background:none;border:none;cursor:pointer;color:var(–muted);border-radius:3px;transition:all 0.18s;}
+.sp-tab.active,.sp-tab:hover{background:var(–gold-dim);color:var(–gold);}
+.sp-body{padding:20px 24px;}
+.sp-field{margin-bottom:12px;}
+.sp-field label{display:block;font-size:0.6rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(–muted);margin-bottom:6px;}
+.sp-field input,.sp-field select{width:100%;padding:10px 12px;background:var(–surface);border:1px solid var(–border);border-radius:4px;font-family:‘Outfit’,sans-serif;font-size:0.85rem;color:var(–white);outline:none;transition:border-color 0.2s;-webkit-appearance:none;}
+.sp-field input:focus,.sp-field select:focus{border-color:rgba(212,168,83,0.4);}
+.sp-field select option{background:var(–surface);}
+.sp-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.btn-search-panel{width:100%;padding:12px;background:var(–gold);color:var(–void);border:none;border-radius:4px;font-family:‘Outfit’,sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;margin-top:6px;transition:all 0.2s;}
+.btn-search-panel:hover{background:var(–gold-light);}
+.sp-recent{padding:12px 24px 16px;border-top:1px solid var(–border);}
+.sp-recent-label{font-size:0.58rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(–muted);margin-bottom:9px;}
+.sp-recent-items{display:flex;flex-wrap:wrap;gap:6px;}
+.sp-pill{font-size:0.68rem;font-weight:400;padding:4px 10px;background:var(–faint);border:1px solid var(–border);color:var(–off);border-radius:20px;cursor:pointer;transition:all 0.18s;}
+.sp-pill:hover{border-color:var(–gold);color:var(–gold);}
+
+/* TICKER */
+.ticker{background:var(–gold);padding:10px 0;overflow:hidden;}
+.ticker-inner{display:flex;animation:ticker 30s linear infinite;white-space:nowrap;}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.tick-item{display:inline-flex;align-items:center;gap:10px;padding:0 26px;font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(–void);}
+.tick-sep{opacity:0.35;}
+
+/* SECTIONS COMMON */
+.sec-eyebrow{display:flex;align-items:center;gap:10px;font-size:0.63rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(–gold);margin-bottom:16px;}
+.sec-eyebrow::before{content:’’;width:20px;height:1px;background:var(–gold);}
+.sec-title{font-family:‘Cormorant Garamond’,serif;font-size:clamp(2.2rem,3.5vw,3.2rem);font-weight:400;line-height:1.1;letter-spacing:-0.01em;color:var(–white);}
+.sec-title em{font-style:italic;color:var(–gold);}
+.sec-body{font-size:0.95rem;font-weight:300;line-height:1.75;color:var(–off);max-width:520px;}
+
+/* CATEGORIES */
+.categories{padding:100px 72px;background:var(–deep);}
+.cat-header{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:56px;}
+.cat-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:240px 180px;gap:12px;}
+.cat-card{position:relative;overflow:hidden;border-radius:6px;cursor:pointer;border:1px solid var(–border);transition:border-color 0.3s,transform 0.3s;}
+.cat-card:hover{border-color:var(–gold);transform:translateY(-3px);}
+.cat-card:hover .cci{transform:scale(1.04);}
+.cc1{grid-column:span 4;} .cc2{grid-column:span 4;} .cc3{grid-column:span 4;}
+.cc4{grid-column:span 5;} .cc5{grid-column:span 3;} .cc6{grid-column:span 4;}
+.cci{position:absolute;inset:0;display:flex;align-items:flex-end;transition:transform 0.4s ease;}
+.cb-sports{background:linear-gradient(160deg,#0F2A3A,#1A4A62,#0A1E2A);}
+.cb-boats{background:linear-gradient(160deg,#0A1428,#1A3060,#080E20);}
+.cb-agro{background:linear-gradient(160deg,#141E0A,#2A3E10,#0C140A);}
+.cb-beach{background:linear-gradient(160deg,#2A1408,#4A2A14,#1A0C06);}
+.cb-home{background:linear-gradient(160deg,#1A1A1A,#2A2820,#0E0E0E);}
+.cb-food{background:linear-gradient(160deg,#2A1410,#48200C,#180A06);}
+.cat-emoji{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);font-size:3.2rem;opacity:0.35;transition:opacity 0.3s,transform 0.3s;}
+.cat-card:hover .cat-emoji{opacity:0.7;transform:translate(-50%,-65%);}
+.cat-card-text{padding:16px 18px;background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,transparent 100%);width:100%;}
+.cat-card-name{font-family:‘Cormorant Garamond’,serif;font-size:1.15rem;font-weight:600;color:var(–white);margin-bottom:3px;}
+.cat-card-count{font-size:0.62rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.38);}
+.cat-hot{position:absolute;top:12px;right:12px;background:var(–gold);color:var(–void);font-size:0.56rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;padding:4px 8px;border-radius:2px;}
+
+/* LISTINGS */
+.listings{padding:100px 72px;background:var(–void);}
+.listings-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;}
+.filter-row{display:flex;gap:6px;}
+.filter-chip{font-family:‘Outfit’,sans-serif;font-size:0.66rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:7px 16px;border-radius:2px;background:transparent;border:1px solid var(–border);color:var(–muted);cursor:pointer;transition:all 0.18s;}
+.filter-chip.active,.filter-chip:hover{background:var(–gold-dim);border-color:var(–gold);color:var(–gold);}
+.listing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(–border);border:1px solid var(–border);border-radius:6px;overflow:hidden;}
+.lcard{background:var(–deep);cursor:pointer;transition:background 0.2s;display:flex;flex-direction:column;}
+.lcard:hover{background:var(–panel);}
+.lcard-img{height:180px;position:relative;display:flex;align-items:center;justify-content:center;font-size:3rem;overflow:hidden;}
+.lcard-img-shine{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.02) 0%,transparent 50%,rgba(0,0,0,0.3) 100%);}
+.lcard-avail{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:5px;font-size:0.58rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;background:rgba(8,12,20,0.88);border:1px solid var(–border);padding:4px 10px;border-radius:2px;backdrop-filter:blur(8px);}
+.avail-dot{width:5px;height:5px;border-radius:50%;animation:livepulse 2s infinite;}
+.dot-green{background:var(–green);} .dot-red{background:var(–red);}
+.lcard-price{position:absolute;bottom:12px;right:12px;background:var(–gold);color:var(–void);font-size:0.72rem;font-weight:700;padding:5px 10px;border-radius:2px;}
+.lcard-body{padding:18px 20px;flex:1;display:flex;flex-direction:column;}
+.lcard-cat{font-size:0.58rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(–gold);margin-bottom:8px;}
+.lcard-name{font-family:‘Cormorant Garamond’,serif;font-size:1.25rem;font-weight:600;color:var(–white);line-height:1.2;margin-bottom:6px;}
+.lcard-loc{font-size:0.76rem;font-weight:400;color:var(–muted);margin-bottom:14px;flex:1;}
+.lcard-footer{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(–border);}
+.lcard-rating{display:flex;align-items:center;gap:5px;font-size:0.8rem;font-weight:600;color:var(–white);}
+.lcard-star{color:var(–gold);}
+.lcard-reviews{font-size:0.68rem;color:var(–muted);font-weight:400;}
+.btn-book{font-family:‘Outfit’,sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:7px 14px;border-radius:2px;background:var(–gold-dim);border:1px solid rgba(212,168,83,0.3);color:var(–gold);cursor:pointer;transition:all 0.18s;}
+.btn-book:hover{background:var(–gold);color:var(–void);}
+
+/* AI */
+.ai-wrap{padding:100px 72px;background:var(–deep);display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:center;}
+.ai-features{margin-top:40px;display:flex;flex-direction:column;gap:20px;}
+.ai-feat{display:flex;align-items:flex-start;gap:16px;padding:18px 20px;border:1px solid var(–border);border-radius:4px;background:var(–surface);transition:border-color 0.2s;}
+.ai-feat:hover{border-color:rgba(212,168,83,0.3);}
+.ai-feat-icon{width:36px;height:36px;background:var(–gold-dim);border:1px solid rgba(212,168,83,0.2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.ai-feat-title{font-size:0.84rem;font-weight:600;color:var(–white);margin-bottom:4px;}
+.ai-feat-desc{font-size:0.76rem;font-weight:300;color:var(–off);line-height:1.5;}
+
+/* CHAT */
+.chat-box{background:var(–surface);border:1px solid var(–border);border-radius:8px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,0.4);}
+.chat-header{padding:14px 18px;background:var(–panel);border-bottom:1px solid var(–border);display:flex;align-items:center;justify-content:space-between;}
+.chat-hinfo{display:flex;align-items:center;gap:10px;}
+.chat-ava{width:30px;height:30px;background:var(–gold-dim);border:1px solid rgba(212,168,83,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;}
+.chat-hname{font-size:0.82rem;font-weight:600;color:var(–white);}
+.chat-hstatus{font-size:0.6rem;color:var(–green);display:flex;align-items:center;gap:4px;}
+.chat-hstatus::before{content:’’;width:5px;height:5px;background:var(–green);border-radius:50%;animation:livepulse 2s infinite;}
+.chat-hlang{display:flex;gap:4px;}
+.lang-badge{font-size:0.56rem;font-weight:700;letter-spacing:0.08em;padding:3px 7px;border-radius:2px;background:var(–faint);color:var(–muted);}
+.lang-badge.active{background:var(–gold-dim);color:var(–gold);}
+.chat-msgs{padding:16px;min-height:260px;max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;}
+.chat-msgs::-webkit-scrollbar{width:3px;}
+.chat-msgs::-webkit-scrollbar-thumb{background:var(–faint);border-radius:2px;}
+.cmsg{display:flex;flex-direction:column;max-width:85%;animation:msgSlide 0.3s ease-out;}
+@keyframes msgSlide{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.cmsg.bot{align-self:flex-start;} .cmsg.user{align-self:flex-end;}
+.cmsg-bubble{padding:9px 13px;border-radius:6px;font-size:0.8rem;line-height:1.55;font-weight:300;}
+.cmsg.bot .cmsg-bubble{background:var(–panel);border:1px solid var(–border);color:var(–off);border-bottom-left-radius:2px;}
+.cmsg.user .cmsg-bubble{background:var(–gold-dim);border:1px solid rgba(212,168,83,0.25);color:var(–gold-light);border-bottom-right-radius:2px;}
+.cmsg-time{font-size:0.58rem;color:var(–muted);margin-top:4px;padding:0 3px;}
+.cmsg.user .cmsg-time{text-align:right;}
+.chat-suggs{padding:0 16px 10px;display:flex;flex-wrap:wrap;gap:5px;}
+.chat-sugg-btn{font-family:‘Outfit’,sans-serif;font-size:0.62rem;font-weight:500;padding:5px 11px;border-radius:20px;background:var(–faint);border:1px solid var(–border);color:var(–off);cursor:pointer;transition:all 0.18s;}
+.chat-sugg-btn:hover{border-color:var(–gold);color:var(–gold);background:var(–gold-dim);}
+.chat-input-bar{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(–border);background:var(–panel);}
+#chatInput{flex:1;background:var(–surface);border:1px solid var(–border);border-radius:4px;padding:9px 12px;font-family:‘Outfit’,sans-serif;font-size:0.82rem;font-weight:300;color:var(–white);outline:none;transition:border-color 0.2s;}
+#chatInput::placeholder{color:var(–muted);}
+#chatInput:focus{border-color:rgba(212,168,83,0.4);}
+#chatSend{background:var(–gold);border:none;border-radius:4px;color:var(–void);width:38px;height:38px;font-size:0.9rem;cursor:pointer;transition:all 0.18s;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+#chatSend:hover{background:var(–gold-light);}
+.thinking{display:flex;gap:4px;padding:9px 13px;}
+.thinking span{width:5px;height:5px;background:var(–muted);border-radius:50%;animation:thinkBounce 1.2s infinite;}
+.thinking span:nth-child(2){animation-delay:.2s;} .thinking span:nth-child(3){animation-delay:.4s;}
+@keyframes thinkBounce{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-5px);}}
+
+/* HIW */
+.hiw{padding:100px 72px;background:var(–void);}
+.hiw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border:1px solid var(–border);border-radius:6px;overflow:hidden;}
+.hiw-step{padding:36px 28px;border-right:1px solid var(–border);background:var(–deep);transition:background 0.25s;}
+.hiw-step:last-child{border-right:none;}
+.hiw-step:hover{background:var(–panel);}
+.hiw-num{font-family:‘DM Mono’,monospace;font-size:0.62rem;font-weight:500;letter-spacing:0.16em;color:var(–gold);margin-bottom:20px;display:block;}
+.hiw-icon{font-size:1.8rem;margin-bottom:16px;display:block;}
+.hiw-title{font-family:‘Cormorant Garamond’,serif;font-size:1.15rem;font-weight:600;color:var(–white);margin-bottom:10px;}
+.hiw-desc{font-size:0.8rem;font-weight:300;color:var(–off);line-height:1.6;}
+
+/* VENDOR */
+.vendor{padding:100px 72px;background:var(–deep);}
+.vendor-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:center;margin-top:60px;}
+.vendor-dashboard{background:var(–surface);border:1px solid var(–border);border-radius:8px;overflow:hidden;}
+.vd-header{padding:14px 20px;background:var(–panel);border-bottom:1px solid var(–border);display:flex;align-items:center;justify-content:space-between;}
+.vd-title{font-size:0.62rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(–gold);}
+.vd-date{font-family:‘DM Mono’,monospace;font-size:0.6rem;color:var(–muted);}
+.vd-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(–border);}
+.vd-stat{padding:16px;border-right:1px solid var(–border);text-align:center;}
+.vd-stat:last-child{border-right:none;}
+.vd-stat-val{font-family:‘DM Mono’,monospace;font-size:1.1rem;font-weight:500;color:var(–white);display:block;}
+.vd-stat-val.gold{color:var(–gold);}
+.vd-stat-lbl{font-size:0.58rem;color:var(–muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:4px;}
+.vd-rows{padding:0;}
+.vd-row{display:flex;align-items:center;padding:14px 20px;border-bottom:1px solid var(–border);gap:12px;transition:background 0.18s;}
+.vd-row:last-child{border-bottom:none;}
+.vd-row:hover{background:var(–panel);}
+.vd-row-icon{font-size:1rem;width:32px;text-align:center;}
+.vd-row-info{flex:1;}
+.vd-row-name{font-size:0.82rem;font-weight:500;color:var(–white);}
+.vd-row-sub{font-size:0.66rem;color:var(–muted);margin-top:2px;}
+.vd-row-rev{font-family:‘DM Mono’,monospace;font-size:0.76rem;color:var(–gold);font-weight:500;}
+.toggle{width:40px;height:22px;background:var(–faint);border-radius:11px;position:relative;cursor:pointer;border:none;transition:background 0.25s;flex-shrink:0;}
+.toggle.on{background:var(–green);}
+.toggle::after{content:’’;position:absolute;top:3px;left:3px;width:16px;height:16px;background:white;border-radius:50%;transition:transform 0.25s;box-shadow:0 1px 4px rgba(0,0,0,0.3);}
+.toggle.on::after{transform:translateX(18px);}
+.vendor-benefits{display:flex;flex-direction:column;gap:28px;}
+.vb{display:flex;align-items:flex-start;gap:16px;padding-bottom:28px;border-bottom:1px solid var(–border);}
+.vb:last-child{border-bottom:none;padding-bottom:0;}
+.vb-num{font-family:‘DM Mono’,monospace;font-size:0.62rem;color:var(–gold);width:28px;flex-shrink:0;padding-top:3px;}
+.vb-title{font-family:‘Cormorant Garamond’,serif;font-size:1.15rem;font-weight:600;color:var(–white);margin-bottom:6px;}
+.vb-desc{font-size:0.8rem;font-weight:300;color:var(–off);line-height:1.6;}
+
+/* TESTI */
+.testi{padding:100px 72px;background:var(–void);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px;}
+.tcard{background:var(–deep);border:1px solid var(–border);border-radius:6px;padding:28px;transition:border-color 0.25s,transform 0.25s;}
+.tcard:hover{border-color:rgba(212,168,83,0.3);transform:translateY(-3px);}
+.tcard-stars{color:var(–gold);font-size:0.8rem;letter-spacing:3px;margin-bottom:16px;}
+.tcard-text{font-family:‘Cormorant Garamond’,serif;font-size:1.05rem;font-weight:400;font-style:italic;line-height:1.7;color:var(–off);margin-bottom:24px;}
+.tcard-author{display:flex;align-items:center;gap:12px;}
+.tcard-ava{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;background:var(–faint);border:1px solid var(–border);}
+.tcard-name{font-size:0.84rem;font-weight:600;color:var(–white);}
+.tcard-role{font-size:0.66rem;color:var(–muted);margin-top:2px;}
+
+/* PRICING */
+.pricing{padding:100px 72px;background:var(–deep);}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px;}
+.pcard{background:var(–surface);border:1px solid var(–border);border-radius:6px;padding:36px;position:relative;transition:border-color 0.25s,transform 0.25s;}
+.pcard:hover{transform:translateY(-3px);}
+.pcard.featured{background:var(–panel);border-color:rgba(212,168,83,0.4);}
+.pcard.featured:hover{border-color:var(–gold);}
+.p-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(–gold);color:var(–void);font-size:0.56rem;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;padding:4px 14px;border-radius:2px;}
+.p-plan{font-size:0.62rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(–muted);margin-bottom:16px;}
+.pcard.featured .p-plan{color:var(–gold);}
+.p-price{font-family:‘Cormorant Garamond’,serif;font-size:3.5rem;font-weight:300;color:var(–white);line-height:1;margin-bottom:6px;}
+.pcard.featured .p-price{color:var(–gold);}
+.p-period{font-size:0.73rem;color:var(–muted);margin-bottom:26px;}
+.p-divider{height:1px;background:var(–border);margin-bottom:22px;}
+.p-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:30px;}
+.p-features li{display:flex;align-items:flex-start;gap:10px;font-size:0.8rem;font-weight:300;color:var(–off);line-height:1.4;}
+.p-features li::before{content:’—’;color:var(–gold);font-size:0.72rem;flex-shrink:0;margin-top:2px;}
+.btn-plan{width:100%;padding:12px;border-radius:3px;font-family:‘Outfit’,sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;background:transparent;border:1px solid var(–border);color:var(–off);}
+.btn-plan:hover{border-color:var(–gold);color:var(–gold);background:var(–gold-dim);}
+.pcard.featured .btn-plan{background:var(–gold);border-color:var(–gold);color:var(–void);}
+.pcard.featured .btn-plan:hover{background:var(–gold-light);}
+
+/* FOOTER */
+footer{background:var(–void);border-top:1px solid var(–border);padding:64px 72px 32px;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:48px;}
+.footer-brand-logo{font-family:‘Cormorant Garamond’,serif;font-size:2rem;font-weight:600;color:var(–white);margin-bottom:14px;}
+.footer-brand-logo span{color:var(–gold);}
+.footer-desc{font-size:0.8rem;font-weight:300;color:var(–muted);line-height:1.7;max-width:260px;margin-bottom:24px;}
+.footer-social{display:flex;gap:8px;}
+.f-social{width:34px;height:34px;background:var(–faint);border:1px solid var(–border);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:0.85rem;cursor:pointer;text-decoration:none;transition:all 0.18s;}
+.f-social:hover{border-color:var(–gold);background:var(–gold-dim);}
+.f-col h4{font-size:0.6rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(–off);margin-bottom:18px;}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.f-links a{font-size:0.78rem;font-weight:300;color:var(–muted);text-decoration:none;transition:color 0.18s;}
+.f-links a:hover{color:var(–gold);}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid var(–border);font-size:0.7rem;color:var(–muted);}
+
+/* MODAL */
+.modal-wrap{position:fixed;inset:0;background:rgba(8,12,20,0.92);z-index:9000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.25s;backdrop-filter:blur(8px);}
+.modal-wrap.open{opacity:1;pointer-events:all;}
+.modal{background:var(–deep);border:1px solid var(–border);border-radius:8px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;transform:translateY(16px);transition:transform 0.25s;position:relative;}
+.modal-wrap.open .modal{transform:translateY(0);}
+.modal-img{height:190px;position:relative;display:flex;align-items:center;justify-content:center;font-size:4.5rem;border-radius:7px 7px 0 0;overflow:hidden;}
+.modal-img::after{content:’’;position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,var(–deep) 100%);}
+.mheader{padding:0 28px 20px;border-bottom:1px solid var(–border);}
+.m-cat{font-size:0.58rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(–gold);margin-bottom:8px;}
+.m-name{font-family:‘Cormorant Garamond’,serif;font-size:2rem;font-weight:600;color:var(–white);line-height:1.1;margin-bottom:4px;}
+.m-loc{font-size:0.78rem;color:var(–muted);}
+.mbody{padding:24px 28px 28px;}
+.m-desc{font-size:0.84rem;font-weight:300;color:var(–off);line-height:1.7;margin-bottom:24px;}
+.m-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.m-field label{display:block;font-size:0.58rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(–muted);margin-bottom:6px;}
+.m-field input,.m-field select{width:100%;padding:10px 12px;background:var(–surface);border:1px solid var(–border);border-radius:4px;font-family:‘Outfit’,sans-serif;font-size:0.85rem;color:var(–white);outline:none;transition:border-color 0.2s;-webkit-appearance:none;}
+.m-field input:focus,.m-field select:focus{border-color:rgba(212,168,83,0.4);}
+.m-field select option{background:var(–surface);}
+.m-total-row{display:flex;align-items:center;justify-content:space-between;background:var(–surface);border:1px solid var(–border);border-radius:4px;padding:14px 18px;margin-bottom:16px;}
+.m-total-label{font-size:0.7rem;color:var(–muted);}
+.m-total{font-family:‘Cormorant Garamond’,serif;font-size:2rem;font-weight:600;color:var(–gold);}
+.btn-confirm{width:100%;padding:14px;background:var(–gold);color:var(–void);border:none;border-radius:4px;font-family:‘Outfit’,sans-serif;font-size:0.74rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-confirm:hover{background:var(–gold-light);transform:translateY(-1px);box-shadow:0 6px 24px rgba(212,168,83,0.25);}
+.m-close{position:absolute;top:14px;right:14px;background:rgba(0,0,0,0.5);border:1px solid var(–border);color:var(–off);border-radius:50%;width:30px;height:30px;font-size:0.8rem;cursor:pointer;transition:all 0.18s;z-index:10;display:flex;align-items:center;justify-content:center;}
+.m-close:hover{background:var(–surface);color:var(–white);}
+.pay-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;font-size:0.66rem;color:var(–muted);}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;right:28px;background:var(–panel);border:1px solid var(–border);border-left:3px solid var(–gold);color:var(–off);padding:12px 18px;border-radius:4px;font-size:0.8rem;font-weight:400;z-index:99999;transform:translateY(60px);opacity:0;transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);box-shadow:0 8px 32px rgba(0,0,0,0.4);max-width:300px;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* FADE IN */
+.fi{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.fi.vis{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+nav{padding:0 20px;}
+.nav-links{display:none;}
+.hero{grid-template-columns:1fr;}
+.hero-right{display:none;}
+.hero-left{padding:40px 24px 60px;}
+h1{font-size:3rem;}
+.categories,.listings,.ai-wrap,.hiw,.vendor,.testi,.pricing{padding:60px 24px;}
+.cat-header{grid-template-columns:1fr;gap:20px;}
+.cat-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+.cc1,.cc2,.cc3,.cc4,.cc5,.cc6{grid-column:span 1;height:180px;}
+.listing-grid{grid-template-columns:1fr;}
+.ai-wrap{grid-template-columns:1fr;gap:40px;}
+.hiw-grid{grid-template-columns:1fr 1fr;}
+.hiw-step{border-right:none;border-bottom:1px solid var(–border);}
+.vendor-grid{grid-template-columns:1fr;}
+.testi-grid,.pricing-grid{grid-template-columns:1fr;}
+.footer-top{grid-template-columns:1fr 1fr;gap:32px;}
+.modal{border-radius:0;max-width:100%;max-height:100vh;}
+.toast{left:20px;right:20px;max-width:none;}
+}
+</style>
+
+</head>
+<body>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    Kopiaste<span class="logo-dot">.</span>
+    <span class="logo-sub">Cyprus</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#categories">Explore</a></li>
+    <li><a href="#listings">Book</a></li>
+    <li><a href="#ai">AI Concierge</a></li>
+    <li><a href="#vendor">Vendors</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-ghost-nav">Sign In</button>
+    <button class="btn-nav-cta" onclick="toast('🎉 Joining Kopiaste — Cyprus awaits.')">Join Free</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-atm"></div>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow"><div class="hero-eyebrow-line"></div><div class="hero-eyebrow-text">The Cyprus Experience Engine</div></div>
+    <h1>Book<br><strong>anything</strong><br>in <em>Cyprus.</em></h1>
+    <p class="hero-desc">Padel courts in Nicosia. Yacht charters off Latchi. Olive harvests in Lefkara. A certified plumber in 60 minutes. All without a single WhatsApp message.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('listings').scrollIntoView({behavior:'smooth'})">Explore Now →</button>
+      <button class="btn-outline" onclick="document.getElementById('vendor').scrollIntoView({behavior:'smooth'})">List Your Business</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">340<span>+</span></div><div class="stat-lbl">Experiences</div></div>
+      <div><div class="stat-num">18<span>k</span></div><div class="stat-lbl">Bookings</div></div>
+      <div><div class="stat-num">92<span>%</span></div><div class="stat-lbl">Verified</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="search-panel">
+      <div class="sp-head"><div class="sp-head-title">Find an Experience</div><div class="sp-live">Live Availability</div></div>
+      <div class="sp-tabs">
+        <button class="sp-tab active" onclick="spTab(this)">Sports</button>
+        <button class="sp-tab" onclick="spTab(this)">Agro</button>
+        <button class="sp-tab" onclick="spTab(this)">Services</button>
+        <button class="sp-tab" onclick="spTab(this)">Boats</button>
+        <button class="sp-tab" onclick="spTab(this)">Beach</button>
+      </div>
+      <div class="sp-body">
+        <div class="sp-field"><label>Location</label>
+          <select><option>All of Cyprus</option><option>Nicosia</option><option>Limassol</option><option>Paphos</option><option>Larnaca</option><option>Latchi</option><option>Lefkara</option><option>Omodos</option></select>
+        </div>
+        <div class="sp-row">
+          <div class="sp-field"><label>Date</label><input type="date" id="heroDate"></div>
+          <div class="sp-field"><label>Guests</label><select><option>1 person</option><option>2 people</option><option>3–4</option><option>5+</option></select></div>
+        </div>
+        <button class="btn-search-panel" onclick="handleSearch()">Search Availability →</button>
+      </div>
+      <div class="sp-recent">
+        <div class="sp-recent-label">Popular Now</div>
+        <div class="sp-recent-items">
+          <span class="sp-pill" onclick="filterByCategory('Sports')">🎾 Padel Nicosia</span>
+          <span class="sp-pill" onclick="filterByCategory('Boats')">⛵ Latchi Boats</span>
+          <span class="sp-pill" onclick="filterByCategory('Agrotourism')">🍷 Omodos Wine</span>
+          <span class="sp-pill" onclick="filterByCategory('Agrotourism')">🧀 Halloumi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="tick-item">🎾 Padel Courts</div><div class="tick-item tick-sep">·</div>
+    <div class="tick-item">⛵ Boat Rentals</div><div class="tick-item tick-sep">·</div>
+    <div class="tick-item">🫒 Olive Harvests</div><div class="tick-item tick-sep">·</div>
+    <div class="tick-item">🍷 Wine Tasting</div><div class="tick-item tick-sep">·</div>
+    <div class="tick-item">🏖️ Beach Clubs</div><div class="tick-item tick-sep">·</div>
+    <div class="tick-item">🔧 Home Services</div><div class="tick-item tick-sep">·</div>
+    <div class="tick-item">🧀 Halloumi Workshops</div><div class="tick-item tick-sep">·</div>
+    <div class="tick-item">🏄 Water Sports</div><div class="tick-item tick-sep">·</div>
+    <div class="tick-item">🧘 Wellness &amp; Spa</div><div class="tick-item tick-sep">·</div>
+    <div class="tick-item">🏺 Cultural Tours</div><div class="tick-item tick-sep">·</div>
+    <div class="tick-item">🎾 Padel Courts</div><div class="tick-item tick-sep">·</div>
+    <div class="tick-item">⛵ Boat Rentals</div><div class="tick-item tick-sep">·</div>
+    <div class="tick-item">🫒 Olive Harvests</div><div class="tick-item tick-sep">·</div>
+    <div class="tick-item">🍷 Wine Tasting</div><div class="tick-item tick-sep">·</div>
+    <div class="tick-item">🏖️ Beach Clubs</div><div class="tick-item tick-sep">·</div>
+    <div class="tick-item">🔧 Home Services</div><div class="tick-item tick-sep">·</div>
+    <div class="tick-item">🧀 Halloumi Workshops</div><div class="tick-item tick-sep">·</div>
+    <div class="tick-item">🏄 Water Sports</div><div class="tick-item tick-sep">·</div>
+  </div>
+</div>
+
+<section class="categories" id="categories">
+  <div class="cat-header fi">
+    <div><div class="sec-eyebrow">Browse Categories</div><h2 class="sec-title">Everything<br>Cyprus offers.</h2></div>
+    <p class="sec-body">From the Troodos mountains to the Latchi coast. From village artisans to certified tradespeople. One platform, infinite possibilities.</p>
+  </div>
+  <div class="cat-grid fi">
+    <div class="cat-card cc1" onclick="filterByCategory('Sports')">
+      <div class="cci cb-sports"><div class="cat-emoji">🎾</div><div class="cat-card-text"><div class="cat-card-name">Sports &amp; Padel</div><div class="cat-card-count">84 venues</div></div></div>
+      <div class="cat-hot">Hot</div>
+    </div>
+    <div class="cat-card cc2" onclick="filterByCategory('Boats')">
+      <div class="cci cb-boats"><div class="cat-emoji">⛵</div><div class="cat-card-text"><div class="cat-card-name">Boat Charters</div><div class="cat-card-count">38 vessels</div></div></div>
+    </div>
+    <div class="cat-card cc3" onclick="filterByCategory('Agrotourism')">
+      <div class="cci cb-agro"><div class="cat-emoji">🫒</div><div class="cat-card-text"><div class="cat-card-name">Agrotourism</div><div class="cat-card-count">62 experiences</div></div></div>
+    </div>
+    <div class="cat-card cc4" onclick="filterByCategory('Beach')">
+      <div class="cci cb-beach"><div class="cat-emoji">🏖️</div><div class="cat-card-text"><div class="cat-card-name">Beach Clubs</div><div class="cat-card-count">47 venues</div></div></div>
+    </div>
+    <div class="cat-card cc5" onclick="filterByCategory('Services')">
+      <div class="cci cb-home"><div class="cat-emoji">🔧</div><div class="cat-card-text"><div class="cat-card-name">Home Services</div><div class="cat-card-count">130 pros</div></div></div>
+    </div>
+    <div class="cat-card cc6" onclick="filterByCategory('Food')">
+      <div class="cci cb-food"><div class="cat-emoji">🧀</div><div class="cat-card-text"><div class="cat-card-name">Food Workshops</div><div class="cat-card-count">55 sessions</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="listings" id="listings">
+  <div class="listings-top fi">
+    <div><div class="sec-eyebrow">Live Listings</div><h2 class="sec-title">Book it <em>now.</em></h2></div>
+    <div class="filter-row">
+      <button class="filter-chip active" onclick="applyFilter(this,'All')">All</button>
+      <button class="filter-chip" onclick="applyFilter(this,'Sports')">Sports</button>
+      <button class="filter-chip" onclick="applyFilter(this,'Agrotourism')">Agro</button>
+      <button class="filter-chip" onclick="applyFilter(this,'Boats')">Boats</button>
+      <button class="filter-chip" onclick="applyFilter(this,'Services')">Services</button>
+    </div>
+  </div>
+  <div class="listing-grid" id="listingGrid"></div>
+</section>
+
+<section class="ai-wrap" id="ai">
+  <div class="fi">
+    <div class="sec-eyebrow">AI-Powered</div>
+    <h2 class="sec-title">Your personal<br><em>Cyprus concierge.</em></h2>
+    <p class="sec-body" style="margin-top:14px">Ask in English, Greek, or Russian. Kopiaste AI knows every court, harbour, and village on the island — and books instantly.</p>
+    <div class="ai-features">
+      <div class="ai-feat"><div class="ai-feat-icon">🗣️</div><div><div class="ai-feat-title">Trilingual by design</div><div class="ai-feat-desc">English, Ελληνικά, Русский — because Cyprus belongs to everyone living here.</div></div></div>
+      <div class="ai-feat"><div class="ai-feat-icon">⚡</div><div><div class="ai-feat-title">Real-time inventory</div><div class="ai-feat-desc">Sees live availability across all vendors as you type. No stale data.</div></div></div>
+      <div class="ai-feat"><div class="ai-feat-icon">📍</div><div><div class="ai-feat-title">Hyper-local context</div><div class="ai-feat-desc">"Near Strovolos" or "after Fig Tree Bay" — it understands Cyprus geography natively.</div></div></div>
+    </div>
+  </div>
+  <div class="fi">
+    <div class="chat-box">
+      <div class="chat-header">
+        <div class="chat-hinfo">
+          <div class="chat-ava">✦</div>
+          <div><div class="chat-hname">Kopiaste AI</div><div class="chat-hstatus">Online — instant replies</div></div>
+        </div>
+        <div class="chat-hlang">
+          <span class="lang-badge active">EN</span>
+          <span class="lang-badge">GR</span>
+          <span class="lang-badge">RU</span>
+        </div>
+      </div>
+      <div class="chat-msgs" id="chatMsgs">
+        <div class="cmsg bot">
+          <div class="cmsg-bubble">Γεια σου! 👋 I'm your Kopiaste concierge. Ask me anything about Cyprus — courts, boats, village workshops, tradespeople. I know this island.</div>
+          <div class="cmsg-time">Now</div>
+        </div>
+      </div>
+      <div class="chat-suggs" id="chatSuggs">
+        <button class="chat-sugg-btn" onclick="suggMsg(this)">Padel court Nicosia tonight</button>
+        <button class="chat-sugg-btn" onclick="suggMsg(this)">Boat rental Latchi weekend</button>
+        <button class="chat-sugg-btn" onclick="suggMsg(this)">Plumber Limassol now</button>
+        <button class="chat-sugg-btn" onclick="suggMsg(this)">Wine tasting Omodos</button>
+      </div>
+      <div class="chat-input-bar">
+        <input id="chatInput" type="text" placeholder="Ask anything about Cyprus…" onkeydown="if(event.key==='Enter')sendChat()">
+        <button id="chatSend" onclick="sendChat()">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hiw" id="how">
+  <div style="text-align:center" class="fi">
+    <div class="sec-eyebrow" style="justify-content:center">The Process</div>
+    <h2 class="sec-title" style="text-align:center">From search to <em>booked</em> in 60 seconds.</h2>
+  </div>
+  <div class="hiw-grid fi">
+    <div class="hiw-step"><span class="hiw-num">01</span><span class="hiw-icon">🔍</span><div class="hiw-title">Search &amp; Filter</div><p class="hiw-desc">Browse by category, city, date, and price. Every listing shows real-time availability — no phantom slots.</p></div>
+    <div class="hiw-step"><span class="hiw-num">02</span><span class="hiw-icon">📅</span><div class="hiw-title">Choose Your Slot</div><p class="hiw-desc">Pick your time, guests, any extras. No phone calls. No waiting for an Instagram reply.</p></div>
+    <div class="hiw-step"><span class="hiw-num">03</span><span class="hiw-icon">💳</span><div class="hiw-title">Pay Instantly</div><p class="hiw-desc">Revolut Pay, Apple Pay, Google Pay, or card. Confirmation in your pocket in under 5 seconds.</p></div>
+    <div class="hiw-step"><span class="hiw-num">04</span><span class="hiw-icon">✦</span><div class="hiw-title">Show Up &amp; Enjoy</div><p class="hiw-desc">QR code ready. Vendor notified. You turn up and have the best time Cyprus has to offer.</p></div>
+  </div>
+</section>
+
+<section class="vendor" id="vendor">
+  <div class="fi"><div class="sec-eyebrow">For Businesses</div><h2 class="sec-title">Your business,<br><em>always open.</em></h2></div>
+  <div class="vendor-grid">
+    <div class="fi">
+      <div class="vendor-dashboard">
+        <div class="vd-header"><div class="vd-title">Vendor Dashboard</div><div class="vd-date" id="vdDate"></div></div>
+        <div class="vd-stats">
+          <div class="vd-stat"><span class="vd-stat-val gold">€842</span><div class="vd-stat-lbl">This Week</div></div>
+          <div class="vd-stat"><span class="vd-stat-val">14</span><div class="vd-stat-lbl">Bookings</div></div>
+          <div class="vd-stat"><span class="vd-stat-val">4.9</span><div class="vd-stat-lbl">Rating</div></div>
+          <div class="vd-stat"><span class="vd-stat-val">94%</span><div class="vd-stat-lbl">Occupancy</div></div>
+        </div>
+        <div class="vd-rows">
+          <div class="vd-row"><div class="vd-row-icon">🎾</div><div class="vd-row-info"><div class="vd-row-name">Court A</div><div class="vd-row-sub">Next slot: 18:00 today</div></div><div class="vd-row-rev">€36</div><button class="toggle on" onclick="toggleBtn(this)"></button></div>
+          <div class="vd-row"><div class="vd-row-icon">🎾</div><div class="vd-row-info"><div class="vd-row-name">Court B</div><div class="vd-row-sub">Booked until 19:30</div></div><div class="vd-row-rev">€36</div><button class="toggle" onclick="toggleBtn(this)"></button></div>
+          <div class="vd-row"><div class="vd-row-icon">🎾</div><div class="vd-row-info"><div class="vd-row-name">Court C</div><div class="vd-row-sub">Open all evening</div></div><div class="vd-row-rev">€36</div><button class="toggle on" onclick="toggleBtn(this)"></button></div>
+          <div class="vd-row"><div class="vd-row-icon">🎾</div><div class="vd-row-info"><div class="vd-row-name">Court D</div><div class="vd-row-sub">Maintenance — opens tomorrow</div></div><div class="vd-row-rev">—</div><button class="toggle" onclick="toggleBtn(this)"></button></div>
+        </div>
+      </div>
+    </div>
+    <div class="vendor-benefits fi">
+      <div class="vb"><div class="vb-num">01</div><div><div class="vb-title">One-tap availability</div><div class="vb-desc">Toggle open/closed in seconds. Works on any device. No tech skills required.</div></div></div>
+      <div class="vb"><div class="vb-num">02</div><div><div class="vb-title">Instant payouts</div><div class="vb-desc">We take 10–12% — that's it. Earnings hit your account same day. No hidden fees.</div></div></div>
+      <div class="vb"><div class="vb-num">03</div><div><div class="vb-title">Reach 18,000+ users</div><div class="vb-desc">Expats, digital nomads, tourists — they're on Kopiaste right now looking for you.</div></div></div>
+      <div class="vb"><div class="vb-num">04</div><div><div class="vb-title">AI sells for you, 24/7</div><div class="vb-desc">Our concierge recommends your listing to the right people at the right time.</div></div></div>
+      <button class="btn-primary" style="align-self:flex-start;margin-top:8px" onclick="toast('🏪 Application sent — we\'ll be in touch within 24 hours.')">Apply as a Vendor →</button>
+    </div>
+  </div>
+</section>
+
+<section class="testi" id="testi">
+  <div style="text-align:center" class="fi">
+    <div class="sec-eyebrow" style="justify-content:center">What People Say</div>
+    <h2 class="sec-title" style="text-align:center">They booked.<br><em>They loved it.</em></h2>
+  </div>
+  <div class="testi-grid fi">
+    <div class="tcard"><div class="tcard-stars">★★★★★</div><p class="tcard-text">"Finally. Used to call five places to find a padel court. With Kopiaste I found one and booked it in two minutes."</p><div class="tcard-author"><div class="tcard-ava">🇬🇧</div><div><div class="tcard-name">James H.</div><div class="tcard-role">Digital Nomad · Nicosia</div></div></div></div>
+    <div class="tcard"><div class="tcard-stars">★★★★★</div><p class="tcard-text">"Забронировала лодку в Лачи. Оплата через Revolut, хозяин встретил нас с улыбкой. Идеально для экспатов."</p><div class="tcard-author"><div class="tcard-ava">🇷🇺</div><div><div class="tcard-name">Oksana M.</div><div class="tcard-role">Expat · Limassol</div></div></div></div>
+    <div class="tcard"><div class="tcard-stars">★★★★★</div><p class="tcard-text">"Took my family to a halloumi workshop in Troodos. Authentic, memorable. We never would have found it without this."</p><div class="tcard-author"><div class="tcard-ava">🇩🇪</div><div><div class="tcard-name">Klaus B.</div><div class="tcard-role">Tourist · Paphos</div></div></div></div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div style="text-align:center" class="fi">
+    <div class="sec-eyebrow" style="justify-content:center">Pricing</div>
+    <h2 class="sec-title" style="text-align:center">Transparent.<br><em>No surprises.</em></h2>
+  </div>
+  <div class="pricing-grid fi">
+    <div class="pcard"><div class="p-plan">Starter</div><div class="p-price">Free</div><div class="p-period">to list your business</div><div class="p-divider"></div><ul class="p-features"><li>Basic listing page</li><li>12% commission per booking</li><li>Up to 3 services or slots</li><li>Customer messaging</li><li>Analytics dashboard</li></ul><button class="btn-plan" onclick="toast('📝 Free listing — get started now.')">Get Started Free</button></div>
+    <div class="pcard featured"><div class="p-badge">Most Popular</div><div class="p-plan">Pro</div><div class="p-price">€49</div><div class="p-period">per month + 10% commission</div><div class="p-divider"></div><ul class="p-features"><li>Priority listing placement</li><li>Reduced 10% commission</li><li>Unlimited services &amp; slots</li><li>AI-powered recommendations</li><li>Advanced analytics</li><li>Featured in Top Picks</li><li>Revolut Pay &amp; Apple Pay</li></ul><button class="btn-plan" onclick="toast('🚀 Pro plan — our team will be in touch.')">Go Pro</button></div>
+    <div class="pcard"><div class="p-plan">Premium</div><div class="p-price">€149</div><div class="p-period">per month + 8% commission</div><div class="p-divider"></div><ul class="p-features"><li>Top banner placement</li><li>Lowest 8% commission</li><li>Seasonal campaign boosts</li><li>Dedicated account manager</li><li>Multi-location management</li><li>API access &amp; integrations</li></ul><button class="btn-plan" onclick="toast('💎 Premium — our team will call you today.')">Go Premium</button></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-logo">Kopiaste<span>.</span></div>
+      <p class="footer-desc">The hyper-local experience and booking engine for Cyprus. Built for the island we call home.</p>
+      <div class="footer-social">
+        <a class="f-social" href="#">📸</a>
+        <a class="f-social" href="#">👍</a>
+        <a class="f-social" href="#">🎵</a>
+        <a class="f-social" href="#">💼</a>
+      </div>
+    </div>
+    <div class="f-col"><h4>Explore</h4><ul class="f-links"><li><a href="#">Sports &amp; Padel</a></li><li><a href="#">Boat Rentals</a></li><li><a href="#">Agrotourism</a></li><li><a href="#">Beach Clubs</a></li><li><a href="#">Home Services</a></li></ul></div>
+    <div class="f-col"><h4>Vendors</h4><ul class="f-links"><li><a href="#">List Your Business</a></li><li><a href="#">Vendor Dashboard</a></li><li><a href="#">Pricing Plans</a></li><li><a href="#">Partner Program</a></li></ul></div>
+    <div class="f-col"><h4>Company</h4><ul class="f-links"><li><a href="#">About</a></li><li><a href="#">Blog</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Kopiaste Technologies Ltd. Registered in Cyprus.</span>
+    <span>Made with ☀️ in Limassol</span>
+  </div>
+</footer>
+
+<div class="modal-wrap" id="modalWrap" onclick="closeModal(event)">
+  <div class="modal" id="modalEl">
+    <button class="m-close" onclick="closeModalDirect()">✕</button>
+    <div class="modal-img" id="mImg"></div>
+    <div class="mheader"><div class="m-cat" id="mCat"></div><div class="m-name" id="mName"></div><div class="m-loc" id="mLoc"></div></div>
+    <div class="mbody">
+      <p class="m-desc" id="mDesc"></p>
+      <div class="m-row">
+        <div class="m-field"><label>Date</label><input type="date" id="mDate"></div>
+        <div class="m-field"><label>Time Slot</label><select id="mTime"><option>09:00–10:00</option><option>10:00–11:00</option><option>11:00–12:00</option><option>14:00–15:00</option><option>18:00–19:00</option><option>19:00–20:00</option></select></div>
+      </div>
+      <div class="m-row">
+        <div class="m-field"><label>Guests</label><select id="mGuests" onchange="updateTotal()"><option value="1">1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option></select></div>
+        <div class="m-field"><label>Language</label><select><option>English</option><option>Ελληνικά</option><option>Русский</option></select></div>
+      </div>
+      <div class="m-total-row"><div><div class="m-total-label">Total incl. Kopiaste fee</div><div style="font-size:0.62rem;color:var(--muted);margin-top:3px">Secure · Instant confirmation</div></div><div class="m-total" id="mTotal">€0</div></div>
+      <button class="btn-confirm" onclick="confirmBooking()">Confirm &amp; Pay via Revolut →</button>
+      <div class="pay-row"><span>Also:</span><span>🍎 Apple Pay</span><span>·</span><span>Google Pay</span><span>·</span><span>💳 Card</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastEl"></div>
+
+<script>
+const listings=[
+  {id:1,cat:'Sports',name:'AceServe Padel Club',loc:'📍 Nicosia, Strovolos',emoji:'🎾',bg:'linear-gradient(160deg,#0F2A3A,#1A4A62)',price:18,unit:'/hr/person',avail:true,rating:4.8,reviews:142,desc:"Cyprus's best padel facility — 6 covered courts, coaching available, cold drinks bar. A community of 800+ players. Popular with expats and locals alike."},
+  {id:2,cat:'Boats',name:'Blue Horizon Rentals',loc:'📍 Latchi, Paphos District',emoji:'⛵',bg:'linear-gradient(160deg,#0A1428,#1A3060)',price:120,unit:'/half-day',avail:true,rating:4.9,reviews:87,desc:"Sail the crystal-clear waters of the Akamas peninsula. Motorboats, sailing yachts, and luxury RIBs. Full safety gear, captain optional. Life-changing views."},
+  {id:3,cat:'Agrotourism',name:'Lefkara Olive Harvest',loc:'📍 Lefkara, Larnaca',emoji:'🫒',bg:'linear-gradient(160deg,#141E0A,#2A3E10)',price:35,unit:'/person',avail:true,rating:5.0,reviews:63,desc:"3-hour experience on a 400-year-old family grove. Learn traditional harvesting, press your own oil, enjoy homemade village lunch with local wine included."},
+  {id:4,cat:'Services',name:'ProFix Plumbing',loc:'📍 Limassol — Available Now',emoji:'🔧',bg:'linear-gradient(160deg,#181410,#2A2420)',price:55,unit:'/hr',avail:true,rating:4.7,reviews:218,desc:"Licensed and insured plumber, 15 years experience. Speaks English and Greek. Emergency callouts within 90 minutes. Transparent pricing, no surprises."},
+  {id:5,cat:'Agrotourism',name:'Omodos Wine & Soul',loc:'📍 Omodos, Limassol District',emoji:'🍷',bg:'linear-gradient(160deg,#1A0A1A,#3A1040)',price:45,unit:'/person',avail:true,rating:4.9,reviews:156,desc:"Guided tasting across 3 boutique Commandaria producers in medieval Omodos. Includes meze spread, cellar tour, and a bottle to take home."},
+  {id:6,cat:'Beach',name:'Fig Tree Beach Club',loc:'📍 Fig Tree Bay, Protaras',emoji:'🏖️',bg:'linear-gradient(160deg,#1E0A06,#3C1408)',price:25,unit:'/sunbed/day',avail:false,rating:4.6,reviews:304,desc:"Reserve your premium sunbed on one of the Mediterranean's finest beaches. Includes parasol, towel service, and priority access to the beach bar."},
+  {id:7,cat:'Sports',name:'Limassol Tennis Hub',loc:'📍 Limassol, Germasogeia',emoji:'🏸',bg:'linear-gradient(160deg,#0A1E2E,#1A4A62)',price:15,unit:'/hr/court',avail:true,rating:4.5,reviews:91,desc:"Four floodlit hard courts, equipment hire, certified coaches. Part of the Limassol Sports Complex with full facilities."},
+  {id:8,cat:'Agrotourism',name:'Halloumi Workshop',loc:'📍 Troodos Village',emoji:'🧀',bg:'linear-gradient(160deg,#1E0A06,#3C1408)',price:55,unit:'/person',avail:true,rating:5.0,reviews:44,desc:"A village grandmother teaches the centuries-old halloumi recipe using raw sheep's milk. You make it, you eat it, you take some home."},
+  {id:9,cat:'Boats',name:'Sea Breeze Yacht Charter',loc:'📍 Limassol Marina',emoji:'🛥️',bg:'linear-gradient(160deg,#080E1E,#162A50)',price:280,unit:'/full-day',avail:true,rating:4.8,reviews:72,desc:"42ft sailing yacht for a full-day charter. Snorkeling stops, onboard BBQ, captain included. Up to 10 guests. Corporate or private."},
+];
+let currentListing=null;
+
+function renderListings(filter){
+  const grid=document.getElementById('listingGrid');
+  const items=filter==='All'?listings:listings.filter(l=>l.cat===filter);
+  grid.innerHTML=items.map(l=>`
+    <div class="lcard fi" onclick="openModal(${l.id})">
+      <div class="lcard-img" style="background:${l.bg}">
+        <span style="position:relative;z-index:1">${l.emoji}</span>
+        <div class="lcard-img-shine"></div>
+        <div class="lcard-avail"><div class="avail-dot ${l.avail?'dot-green':'dot-red'}"></div>${l.avail?'Available':'Fully Booked'}</div>
+        <div class="lcard-price">€${l.price}${l.unit}</div>
+      </div>
+      <div class="lcard-body">
+        <div class="lcard-cat">${l.cat}</div>
+        <div class="lcard-name">${l.name}</div>
+        <div class="lcard-loc">${l.loc}</div>
+        <div class="lcard-footer">
+          <div class="lcard-rating"><span class="lcard-star">★</span> ${l.rating}<span class="lcard-reviews">(${l.reviews})</span></div>
+          <button class="btn-book" onclick="event.stopPropagation();openModal(${l.id})">${l.avail?'Book Now':'Notify Me'}</button>
+        </div>
+      </div>
+    </div>`).join('');
+  observeAll();
+}
+
+function applyFilter(btn,filter){
+  document.querySelectorAll('.filter-chip').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderListings(filter);
+}
+
+function filterByCategory(cat){
+  renderListings(cat);
+  document.getElementById('listings').scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('.filter-chip').forEach(b=>b.classList.toggle('active',b.textContent.trim()===cat||(cat==='All'&&b.textContent.trim()==='All')));
+}
+
+function openModal(id){
+  const l=listings.find(x=>x.id===id);if(!l)return;
+  currentListing=l;
+  document.getElementById('mCat').textContent=l.cat;
+  document.getElementById('mName').textContent=l.name;
+  document.getElementById('mLoc').textContent=l.loc;
+  const img=document.getElementById('mImg');
+  img.style.background=l.bg;
+  img.innerHTML=`<span style="position:relative;z-index:1;font-size:4.5rem">${l.emoji}</span>`;
+  document.getElementById('mDesc').textContent=l.desc;
+  document.getElementById('mDate').value=new Date().toISOString().split('T')[0];
+  updateTotal();
+  document.getElementById('modalWrap').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function updateTotal(){
+  if(!currentListing)return;
+  const g=parseInt(document.getElementById('mGuests').value)||1;
+  const pp=currentListing.unit.includes('person')||currentListing.unit.includes('hr/person');
+  document.getElementById('mTotal').textContent=`€${pp?currentListing.price*g:currentListing.price}`;
+}
+
+function closeModal(e){if(e.target===document.getElementById('modalWrap'))closeModalDirect();}
+function closeModalDirect(){document.getElementById('modalWrap').classList.remove('open');document.body.style.overflow='';}
+function confirmBooking(){if(!currentListing)return;closeModalDirect();toast(`✦ Booked! "${currentListing.name}" confirmed. Check your email.`);}
+
+function spTab(btn){document.querySelectorAll('.sp-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function handleSearch(){toast('🔍 Scanning live availability…');setTimeout(()=>document.getElementById('listings').scrollIntoView({behavior:'smooth'}),500);}
+function toggleBtn(el){el.classList.toggle('on');const name=el.closest('.vd-row').querySelector('.vd-row-name').textContent;toast(el.classList.contains('on')?`✓ ${name} is now Available`:`✕ ${name} marked as Busy`);}
+
+const FALLBACK={
+  padel:`🎾 Two courts available in Nicosia tonight:\n• AceServe Padel Club — Court A, 19:00, €18/hr ⭐4.8\n• CityPadel Strovolos — Court 2, 20:00, €15/hr ⭐4.6\n\nAceServe is top-rated. Shall I book it?`,
+  boat:`⛵ For Latchi this weekend:\n• Blue Horizon Rentals — Motorboat, 6hrs, €120 ⭐4.9\n• Akamas Sailing — Yacht, full day, €350 ⭐4.8\n\nBlue Horizon is free Saturday morning. Want to lock it in?`,
+  plumber:`🔧 Available in Limassol right now:\n• ProFix — Kostas, 15yrs exp, EN/GR, €55/hr — arrives in 60 min ⭐4.7\n• CyprusPlumb — 2hr wait, €45/hr ⭐4.4\n\nKostas is the best option. Shall I send him your location?`,
+  wine:`🍷 For Omodos this weekend:\n• Omodos Wine & Soul — Sat 11:00, meze included, €45/person ⭐4.9\n• Commandaria Estate — Sun 10:00, cellar exclusive, €60/person ⭐5.0\n\nBoth are stunning. How many guests?`,
+  halloumi:`🧀 Halloumi workshops:\n• Troodos Village — Sat & Sun 10:00, €55/person incl. lunch ⭐5.0\n• Omodos Dairy — Fridays only, €40/person ⭐4.8\n\nTroodos sells out fast — book now?`,
+};
+function getFallback(msg){const m=msg.toLowerCase();for(const[k,v]of Object.entries(FALLBACK))if(m.includes(k))return v;return`I can help! 🌴 Try asking about: padel courts, boat rentals, plumbers, wine tasting, halloumi, or beach clubs anywhere in Cyprus.`;}
+
+function addMsg(text,type){
+  const el=document.getElementById('chatMsgs');
+  const d=document.createElement('div');d.className=`cmsg ${type}`;
+  const t=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  d.innerHTML=`<div class="cmsg-bubble">${text.replace(/\n/g,'<br>')}</div><div class="cmsg-time">${t}</div>`;
+  el.appendChild(d);el.scrollTop=el.scrollHeight;
+}
+function showThink(){const el=document.getElementById('chatMsgs');const d=document.createElement('div');d.className='cmsg bot';d.id='thinkEl';d.innerHTML=`<div class="cmsg-bubble" style="padding:0"><div class="thinking"><span></span><span></span><span></span></div></div>`;el.appendChild(d);el.scrollTop=el.scrollHeight;}
+function hideThink(){const e=document.getElementById('thinkEl');if(e)e.remove();}
+
+async function sendChat(){
+  const inp=document.getElementById('chatInput');
+  const txt=inp.value.trim();if(!txt)return;
+  addMsg(txt,'user');inp.value='';
+  document.getElementById('chatSuggs').style.display='none';
+  showThink();
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:`You are Kopiaste AI — a sharp, warm, hyper-local concierge for Cyprus. Help users find and book local experiences and services. You know Cyprus intimately. Speak naturally in Cypriot-English. Give 1–2 specific fictional-but-realistic recommendations with price, rating, and availability. Be concise (under 120 words). Always offer to book. Use minimal emoji.`,messages:[{role:'user',content:txt}]})});
+    const data=await res.json();
+    hideThink();
+    addMsg(data.content?.[0]?.text||getFallback(txt),'bot');
+  }catch{hideThink();addMsg(getFallback(txt),'bot');}
+}
+function suggMsg(btn){document.getElementById('chatInput').value=btn.textContent;sendChat();}
+
+function toast(msg){const el=document.getElementById('toastEl');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3500);}
+
+function observeAll(){
+  const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('vis'),i*70);obs.unobserve(e.target);}});},{threshold:0.08});
+  document.querySelectorAll('.fi:not(.vis)').forEach(el=>obs.observe(el));
+}
+
+const dot=document.getElementById('cursorDot');
+const ring=document.getElementById('cursorRing');
+document.addEventListener('mousemove',e=>{dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';});
+document.addEventListener('mousedown',()=>{dot.style.transform='translate(-50%,-50%) scale(1.8)';});
+document.addEventListener('mouseup',()=>{dot.style.transform='translate(-50%,-50%) scale(1)';});
+
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('heroDate').value=new Date().toISOString().split('T')[0];
+  document.getElementById('vdDate').textContent=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+  renderListings('All');
+  observeAll();
+});
+</script>
+
+</body>
+</html>
